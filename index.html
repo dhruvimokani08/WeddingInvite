@@ -34,7 +34,7 @@ Functions (in exact order):
   <title>Shweta Lakhmani &amp; Mohit Ramani — Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Serif+Gujarati:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     /* ==========================================================================
        1. DESIGN TOKENS (STYLE DNA: Royal Ivory, Sindoor Crimson & Antique Gold)
@@ -63,6 +63,97 @@ Functions (in exact order):
       --radius-pill: 999px;
       --max-w: 980px;
       --ease-royal: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Gujarati Typography & Spacing Overrides */
+    html[lang="gu"] {
+      --font-display: 'Noto Serif Gujarati', 'Cormorant Garamond', Georgia, serif;
+      --font-label: 'Noto Sans Gujarati', 'Cinzel', Georgia, serif;
+      --font-body: 'Noto Sans Gujarati', 'Lora', Georgia, serif;
+    }
+
+    html[lang="gu"] .eyebrow,
+    html[lang="gu"] .hero-blessing,
+    html[lang="gu"] .hero-subtitle,
+    html[lang="gu"] .envelope-blessing,
+    html[lang="gu"] .btn,
+    html[lang="gu"] .scroll-hint,
+    html[lang="gu"] .couple-role,
+    html[lang="gu"] .count-label,
+    html[lang="gu"] .info-label,
+    html[lang="gu"] .event-link,
+    html[lang="gu"] .lightbox-counter {
+      letter-spacing: 0.02em;
+      text-transform: none;
+    }
+
+    html[lang="gu"] .hero-names {
+      font-size: clamp(2.15rem, 7vw, 3.85rem);
+      line-height: 1.32;
+    }
+
+    html[lang="gu"] .hero-amp {
+      font-style: normal;
+      font-size: clamp(1.35rem, 3.8vw, 1.95rem);
+      margin-block: 6px;
+    }
+
+    html[lang="gu"] .wax-seal-btn {
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    html[lang="gu"] .envelope-inner-names {
+      font-size: 1.125rem;
+    }
+
+    /* ==========================================================================
+       LANGUAGE TOGGLE SWITCHER
+       ========================================================================== */
+    .lang-switcher {
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      right: max(12px, env(safe-area-inset-right));
+      z-index: 220;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 253, 249, 0.94);
+      border: 1.5px solid var(--gold-soft);
+      box-shadow: 0 8px 24px rgba(74, 13, 24, 0.22);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--maroon-deep);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: linear-gradient(135deg, var(--maroon-rich), var(--maroon-deep));
+      color: #FFF8EC;
+      box-shadow: 0 4px 12px rgba(74, 13, 24, 0.25);
+    }
+
+    .lang-btn:hover:not([aria-pressed="true"]) {
+      background: var(--bg-sand);
     }
 
     /* ==========================================================================
@@ -524,7 +615,7 @@ Functions (in exact order):
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding-block: max(64px, env(safe-area-inset-top)) 68px;
+      padding-block: max(82px, calc(env(safe-area-inset-top) + 64px)) 68px;
       overflow: hidden;
       background: radial-gradient(circle at 50% 35%, #FFFDF8 0%, #FBF6EE 56%, #F1E3CB 100%);
     }
@@ -1344,22 +1435,30 @@ Functions (in exact order):
   </div>
 
   <!-- ==========================================================================
+       LANGUAGE TOGGLE BUTTON (English / ગુજરાતી)
+       ========================================================================== -->
+  <div class="lang-switcher" role="group" aria-label="Language selector">
+    <button type="button" class="lang-btn" id="lang-btn-en" data-lang="en" aria-pressed="true">English 🇬🇧</button>
+    <button type="button" class="lang-btn" id="lang-btn-gu" data-lang="gu" aria-pressed="false">ગુજરાતી 🇮🇳</button>
+  </div>
+
+  <!-- ==========================================================================
        SECTION 5.1: SEALED ENVELOPE OPENING REVEAL
        ========================================================================== -->
-  <div id="envelope-overlay" role="dialog" aria-modal="true" aria-label="Wedding Invitation Seal">
+  <div id="envelope-overlay" role="dialog" aria-modal="true" aria-label="Wedding Invitation Seal" data-i18n-aria="envelopeDialogAria">
     <div class="envelope-stage">
-      <p class="envelope-blessing">Shree Ganeshaya Namah</p>
+      <p class="envelope-blessing" data-i18n="blessing">Shree Ganeshaya Namah</p>
       <div class="envelope-card" id="envelope-card">
         <div class="envelope-crease-left"></div>
         <div class="envelope-crease-right"></div>
         <div class="envelope-flap"></div>
-        <div class="envelope-inner-names">Shweta Lakhmani &amp; Mohit Ramani</div>
+        <div class="envelope-inner-names" data-i18n="coupleFullNames">Shweta Lakhmani &amp; Mohit Ramani</div>
         <div class="seal-ring" aria-hidden="true"></div>
-        <button type="button" id="wax-seal-btn" class="wax-seal-btn" aria-label="Open wedding invitation sealed with S&amp;M">
-          <span>S&amp;M</span>
+        <button type="button" id="wax-seal-btn" class="wax-seal-btn" aria-label="Open wedding invitation sealed with S&amp;M" data-i18n-aria="sealAria">
+          <span data-i18n="sealInitials">S&amp;M</span>
         </button>
       </div>
-      <p class="envelope-hint">Tap the wax seal or press Enter to open the invitation</p>
+      <p class="envelope-hint" data-i18n="envelopeHint">Tap the wax seal or press Enter to open the invitation</p>
     </div>
   </div>
   <div id="envelope-flash" class="envelope-flash" aria-hidden="true"></div>
@@ -1402,21 +1501,21 @@ Functions (in exact order):
             <path d="M18 54 Q32 58 46 54" fill="none" stroke="#B8862D" stroke-width="2" stroke-linecap="round"/>
           </svg>
 
-          <p class="hero-blessing">Shree Ganeshaya Namah</p>
-          <p class="hero-subtitle">Wedding Invitation</p>
+          <p class="hero-blessing" data-i18n="blessing">Shree Ganeshaya Namah</p>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">Wedding Invitation</p>
 
           <h1 class="hero-names">
-            Shweta Lakhmani
-            <span class="hero-amp">&amp;</span>
-            Mohit Ramani
+            <span data-i18n="brideName">Shweta Lakhmani</span>
+            <span class="hero-amp" data-i18n="heroAmp">&amp;</span>
+            <span data-i18n="groomName">Mohit Ramani</span>
           </h1>
 
-          <p class="hero-date">11 February 2027, 11:00 PM IST</p>
+          <p class="hero-date" data-i18n="mainDateTime">11 February 2027, 11:00 PM IST</p>
 
           <div class="hero-actions">
-            <a href="#countdown" class="btn btn-primary">Save the Date</a>
+            <a href="#countdown" class="btn btn-primary" data-i18n="saveTheDate">Save the Date</a>
             <a href="#couple" class="scroll-hint">
-              <span>Scroll to Explore</span>
+              <span data-i18n="scrollHint">Scroll to Explore</span>
               <span class="scroll-hint-arrow" aria-hidden="true">&#8595;</span>
             </a>
           </div>
@@ -1428,8 +1527,8 @@ Functions (in exact order):
     <section id="couple" class="band-tinted">
       <div class="container">
         <header class="section-head reveal">
-          <p class="eyebrow">With Blessings &amp; Joy</p>
-          <h2 class="section-title">The Bride &amp; The Groom</h2>
+          <p class="eyebrow" data-i18n="coupleEyebrow">With Blessings &amp; Joy</p>
+          <h2 class="section-title" data-i18n="coupleTitle">The Bride &amp; The Groom</h2>
           <div class="ornate-divider" aria-hidden="true">
             <svg width="24" height="18" viewBox="0 0 24 18"><path d="M12 2 L16 9 L12 16 L8 9 Z" fill="#B8862D"/></svg>
           </div>
@@ -1439,19 +1538,19 @@ Functions (in exact order):
           <!-- Bride Card -->
           <article class="couple-card reveal" style="--stagger: 80ms;">
             <div class="portrait-medallion">
-              <img src="photo6.jpg" alt="Solo portrait of Bride Shweta Lakhmani" style="object-position: 50% 18%;" loading="lazy">
+              <img src="photo6.jpg" alt="Solo portrait of Bride Shweta Lakhmani" data-i18n-alt="bridePortraitAlt" style="object-position: 50% 18%;" loading="lazy">
             </div>
-            <p class="couple-role">The Bride</p>
-            <h3 class="couple-name">Shweta Lakhmani</h3>
+            <p class="couple-role" data-i18n="roleBride">The Bride</p>
+            <h3 class="couple-name" data-i18n="brideName">Shweta Lakhmani</h3>
           </article>
 
           <!-- Groom Card -->
           <article class="couple-card reveal" style="--stagger: 160ms;">
             <div class="portrait-medallion">
-              <img src="photo7.jpg" alt="Solo portrait of Groom Mohit Ramani" style="object-position: 48% 26%;" loading="lazy">
+              <img src="photo7.jpg" alt="Solo portrait of Groom Mohit Ramani" data-i18n-alt="groomPortraitAlt" style="object-position: 48% 26%;" loading="lazy">
             </div>
-            <p class="couple-role">The Groom</p>
-            <h3 class="couple-name">Mohit Ramani</h3>
+            <p class="couple-role" data-i18n="roleGroom">The Groom</p>
+            <h3 class="couple-name" data-i18n="groomName">Mohit Ramani</h3>
           </article>
         </div>
       </div>
@@ -1461,29 +1560,29 @@ Functions (in exact order):
     <section id="countdown">
       <div class="container">
         <div class="countdown-box reveal">
-          <p class="eyebrow">Counting Every Moment</p>
-          <h2 class="section-title">Until the Wedding Celebration</h2>
-          <p class="countdown-sub">11 February 2027, 11:00 PM IST</p>
+          <p class="eyebrow" data-i18n="cdEyebrow">Counting Every Moment</p>
+          <h2 class="section-title" data-i18n="cdTitle">Until the Wedding Celebration</h2>
+          <p class="countdown-sub" data-i18n="mainDateTime">11 February 2027, 11:00 PM IST</p>
 
           <div id="countdown-display" class="countdown-grid" aria-live="polite">
             <div class="count-unit">
               <span class="count-num" id="cd-days">00</span>
-              <span class="count-label">Days</span>
+              <span class="count-label" data-i18n="cdDays">Days</span>
             </div>
             <div class="count-unit">
               <span class="count-num" id="cd-hours">00</span>
-              <span class="count-label">Hours</span>
+              <span class="count-label" data-i18n="cdHours">Hours</span>
             </div>
             <div class="count-unit">
               <span class="count-num" id="cd-mins">00</span>
-              <span class="count-label">Minutes</span>
+              <span class="count-label" data-i18n="cdMins">Minutes</span>
             </div>
             <div class="count-unit">
               <span class="count-num" id="cd-secs">00</span>
-              <span class="count-label">Seconds</span>
+              <span class="count-label" data-i18n="cdSecs">Seconds</span>
             </div>
           </div>
-          <div id="just-married" class="just-married-banner" hidden>Just Married</div>
+          <div id="just-married" class="just-married-banner" data-i18n="justMarried" hidden>Just Married</div>
         </div>
       </div>
     </section>
@@ -1492,8 +1591,8 @@ Functions (in exact order):
     <section id="venue" class="band-tinted">
       <div class="container">
         <header class="section-head reveal">
-          <p class="eyebrow">Where We Gather</p>
-          <h2 class="section-title">Venue &amp; Details</h2>
+          <p class="eyebrow" data-i18n="venueEyebrow">Where We Gather</p>
+          <h2 class="section-title" data-i18n="venueTitle">Venue &amp; Details</h2>
           <div class="ornate-divider" aria-hidden="true">
             <svg width="24" height="18" viewBox="0 0 24 18"><path d="M12 2 L16 9 L12 16 L8 9 Z" fill="#B8862D"/></svg>
           </div>
@@ -1508,8 +1607,8 @@ Functions (in exact order):
                 <line x1="3" y1="10" x2="21" y2="10"/>
               </svg>
             </div>
-            <p class="info-label">Date</p>
-            <p class="info-value">11 February 2027</p>
+            <p class="info-label" data-i18n="labelDate">Date</p>
+            <p class="info-value" data-i18n="venueDate">11 February 2027</p>
           </article>
 
           <article class="info-card reveal" style="--stagger: 120ms;">
@@ -1519,8 +1618,8 @@ Functions (in exact order):
                 <polyline points="12 7 12 12 15.5 14"/>
               </svg>
             </div>
-            <p class="info-label">Time</p>
-            <p class="info-value">11:00 PM IST</p>
+            <p class="info-label" data-i18n="labelTime">Time</p>
+            <p class="info-value" data-i18n="venueTime">11:00 PM IST</p>
           </article>
 
           <article class="info-card reveal" style="--stagger: 180ms;">
@@ -1530,14 +1629,14 @@ Functions (in exact order):
                 <circle cx="12" cy="9.5" r="2.5"/>
               </svg>
             </div>
-            <p class="info-label">Venue</p>
-            <p class="info-value">Kishan Farm &amp; Partyplot</p>
-            <p class="info-detail">Near EDI &amp; Sardar Patel Ring Road Circle, Bhat, GIDC Bhat, Bhat, Ahmedabad / Gandhinagar, Gujarat 382428</p>
+            <p class="info-label" data-i18n="labelVenue">Venue</p>
+            <p class="info-value" data-i18n="venueName">Kishan Farm &amp; Partyplot</p>
+            <p class="info-detail" data-i18n="venueAddress">Near EDI &amp; Sardar Patel Ring Road Circle, Bhat, GIDC Bhat, Bhat, Ahmedabad / Gandhinagar, Gujarat 382428</p>
           </article>
         </div>
 
         <div class="venue-actions reveal">
-          <button type="button" id="add-calendar-btn" class="btn btn-primary">
+          <button type="button" id="add-calendar-btn" class="btn btn-primary" data-i18n="addCalendar">
             Add to Calendar (.ics)
           </button>
           <a
@@ -1545,6 +1644,7 @@ Functions (in exact order):
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn-outline"
+            data-i18n="getDirections"
           >
             Get Directions
           </a>
@@ -1557,6 +1657,7 @@ Functions (in exact order):
           rel="noopener noreferrer"
           class="map-card reveal"
           aria-label="Open Kishan Farm &amp; Partyplot in Google Maps"
+          data-i18n-aria="mapAria"
         >
           <svg viewBox="0 0 800 280" width="800" height="280" style="width:100%;height:auto;" aria-hidden="true">
             <rect width="800" height="280" fill="#F8F0E0"/>
@@ -1572,8 +1673,8 @@ Functions (in exact order):
             <!-- Sardar Patel Ring Road Circle roundabout -->
             <circle cx="254" cy="162" r="24" fill="#F3E9D8" stroke="#B8862D" stroke-width="3"/>
             <circle cx="254" cy="162" r="10" fill="#D4AF5A" opacity="0.65"/>
-            <text x="254" y="210" text-anchor="middle" font-family="Cinzel, serif" font-size="13" fill="#6A5149">S.P. Ring Road Circle</text>
-            <text x="585" y="138" text-anchor="middle" font-family="Lora, serif" font-size="13" fill="#6A5149">Bhat / GIDC Bhat</text>
+            <text x="254" y="210" text-anchor="middle" font-family="Cinzel, Noto Sans Gujarati, serif" font-size="13" fill="#6A5149" data-i18n="mapRingRoad">S.P. Ring Road Circle</text>
+            <text x="585" y="138" text-anchor="middle" font-family="Lora, Noto Sans Gujarati, serif" font-size="13" fill="#6A5149" data-i18n="mapArea">Bhat / GIDC Bhat</text>
             <!-- Dashed route to venue -->
             <path d="M278 158 Q360 145 430 132" fill="none" stroke="#9A2433" stroke-width="2.5" stroke-dasharray="6 5"/>
             <!-- Venue Pin -->
@@ -1581,13 +1682,13 @@ Functions (in exact order):
               <ellipse cx="0" cy="4" rx="18" ry="6" fill="rgba(74,13,24,0.18)"/>
               <path d="M0 2 C-14 -14, -20 -25, -20 -34 A20 20 0 1 1 20 -34 C20 -25, 14 -14, 0 2 Z" fill="#7A1525" stroke="#F3D999" stroke-width="2.5"/>
               <circle cx="0" cy="-34" r="7" fill="#FDE5A8"/>
-              <rect x="-118" y="-88" width="236" height="32" rx="16" fill="#4A0D18" stroke="#D4AF5A" stroke-width="1.5"/>
-              <text x="0" y="-67" text-anchor="middle" font-family="Cinzel, serif" font-size="13" font-weight="600" fill="#FFF8EC">Kishan Farm &amp; Partyplot</text>
+              <rect x="-126" y="-88" width="252" height="32" rx="16" fill="#4A0D18" stroke="#D4AF5A" stroke-width="1.5"/>
+              <text x="0" y="-67" text-anchor="middle" font-family="Cinzel, Noto Sans Gujarati, serif" font-size="13" font-weight="600" fill="#FFF8EC" data-i18n="venueName">Kishan Farm &amp; Partyplot</text>
             </g>
           </svg>
           <div class="map-caption">
-            <span>Kishan Farm &amp; Partyplot — Bhat, Ahmedabad / Gandhinagar</span>
-            <span>Open in Google Maps &rarr;</span>
+            <span data-i18n="mapCaption">Kishan Farm &amp; Partyplot — Bhat, Ahmedabad / Gandhinagar</span>
+            <span data-i18n="mapOpen">Open in Google Maps &rarr;</span>
           </div>
         </a>
       </div>
@@ -1597,8 +1698,8 @@ Functions (in exact order):
     <section id="events">
       <div class="container">
         <header class="section-head reveal">
-          <p class="eyebrow">Sacred Ceremonies</p>
-          <h2 class="section-title">Wedding Functions</h2>
+          <p class="eyebrow" data-i18n="eventsEyebrow">Sacred Ceremonies</p>
+          <h2 class="section-title" data-i18n="eventsTitle">Wedding Functions</h2>
           <div class="ornate-divider" aria-hidden="true">
             <svg width="24" height="18" viewBox="0 0 24 18"><path d="M12 2 L16 9 L12 16 L8 9 Z" fill="#B8862D"/></svg>
           </div>
@@ -1607,18 +1708,18 @@ Functions (in exact order):
         <div class="timeline">
           <!-- 1. Ganesh Pujan -->
           <article class="event-item reveal" style="--stagger: 50ms;">
-            <div class="event-marker" aria-hidden="true">1</div>
+            <div class="event-marker" aria-hidden="true" data-i18n="ev1Num">1</div>
             <div class="event-card">
               <div class="event-top">
-                <h3 class="event-name">Ganesh Pujan</h3>
-                <span class="event-time-badge">8:00 PM</span>
+                <h3 class="event-name" data-i18n="ev1Name">Ganesh Pujan</h3>
+                <span class="event-time-badge" data-i18n="ev1Time">8:00 PM</span>
               </div>
               <p class="event-meta">
-                <span><strong>Date:</strong> 10 Feb 2027</span>
-                <span><strong>Day:</strong> Wednesday</span>
-                <span><strong>Venue:</strong> Kishan Farm &amp; Partyplot</span>
+                <span><strong data-i18n="metaDate">Date:</strong> <span data-i18n="ev1Date">10 Feb 2027</span></span>
+                <span><strong data-i18n="metaDay">Day:</strong> <span data-i18n="ev1Day">Wednesday</span></span>
+                <span><strong data-i18n="metaVenue">Venue:</strong> <span data-i18n="venueName">Kishan Farm &amp; Partyplot</span></span>
               </p>
-              <a href="https://www.google.com/maps/place/Kishan+Farm+and+Party+Plot/@22.8720514,72.8778504,8z/data=!4m6!3m5!1s0x395e8175970b78f9:0x9213f8dd1b4bdcbd!8m2!3d23.1145226!4d72.634971!16s%2Fg%2F11f401ttjr?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="event-link">
+              <a href="https://www.google.com/maps/place/Kishan+Farm+and+Party+Plot/@22.8720514,72.8778504,8z/data=!4m6!3m5!1s0x395e8175970b78f9:0x9213f8dd1b4bdcbd!8m2!3d23.1145226!4d72.634971!16s%2Fg%2F11f401ttjr?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="event-link" data-i18n="getDirectionsArrow">
                 Get Directions &rarr;
               </a>
             </div>
@@ -1626,18 +1727,18 @@ Functions (in exact order):
 
           <!-- 2. Mameru -->
           <article class="event-item reveal" style="--stagger: 90ms;">
-            <div class="event-marker" aria-hidden="true">2</div>
+            <div class="event-marker" aria-hidden="true" data-i18n="ev2Num">2</div>
             <div class="event-card">
               <div class="event-top">
-                <h3 class="event-name">Mameru</h3>
-                <span class="event-time-badge">10:00 AM</span>
+                <h3 class="event-name" data-i18n="ev2Name">Mameru</h3>
+                <span class="event-time-badge" data-i18n="ev2Time">10:00 AM</span>
               </div>
               <p class="event-meta">
-                <span><strong>Date:</strong> 10 Feb 2027</span>
-                <span><strong>Day:</strong> Wednesday</span>
-                <span><strong>Venue:</strong> Kishan Farm &amp; Partyplot</span>
+                <span><strong data-i18n="metaDate">Date:</strong> <span data-i18n="ev2Date">10 Feb 2027</span></span>
+                <span><strong data-i18n="metaDay">Day:</strong> <span data-i18n="ev2Day">Wednesday</span></span>
+                <span><strong data-i18n="metaVenue">Venue:</strong> <span data-i18n="venueName">Kishan Farm &amp; Partyplot</span></span>
               </p>
-              <a href="https://www.google.com/maps/place/Kishan+Farm+and+Party+Plot/@22.8720514,72.8778504,8z/data=!4m6!3m5!1s0x395e8175970b78f9:0x9213f8dd1b4bdcbd!8m2!3d23.1145226!4d72.634971!16s%2Fg%2F11f401ttjr?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="event-link">
+              <a href="https://www.google.com/maps/place/Kishan+Farm+and+Party+Plot/@22.8720514,72.8778504,8z/data=!4m6!3m5!1s0x395e8175970b78f9:0x9213f8dd1b4bdcbd!8m2!3d23.1145226!4d72.634971!16s%2Fg%2F11f401ttjr?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="event-link" data-i18n="getDirectionsArrow">
                 Get Directions &rarr;
               </a>
             </div>
@@ -1645,18 +1746,18 @@ Functions (in exact order):
 
           <!-- 3. Haldi -->
           <article class="event-item reveal" style="--stagger: 130ms;">
-            <div class="event-marker" aria-hidden="true">3</div>
+            <div class="event-marker" aria-hidden="true" data-i18n="ev3Num">3</div>
             <div class="event-card">
               <div class="event-top">
-                <h3 class="event-name">Haldi</h3>
-                <span class="event-time-badge">2:00 AM</span>
+                <h3 class="event-name" data-i18n="ev3Name">Haldi</h3>
+                <span class="event-time-badge" data-i18n="ev3Time">2:00 AM</span>
               </div>
               <p class="event-meta">
-                <span><strong>Date:</strong> 10 Feb 2027</span>
-                <span><strong>Day:</strong> Wednesday</span>
-                <span><strong>Venue:</strong> Kishan Farm &amp; Partyplot</span>
+                <span><strong data-i18n="metaDate">Date:</strong> <span data-i18n="ev3Date">10 Feb 2027</span></span>
+                <span><strong data-i18n="metaDay">Day:</strong> <span data-i18n="ev3Day">Wednesday</span></span>
+                <span><strong data-i18n="metaVenue">Venue:</strong> <span data-i18n="venueName">Kishan Farm &amp; Partyplot</span></span>
               </p>
-              <a href="https://www.google.com/maps/place/Kishan+Farm+and+Party+Plot/@22.8720514,72.8778504,8z/data=!4m6!3m5!1s0x395e8175970b78f9:0x9213f8dd1b4bdcbd!8m2!3d23.1145226!4d72.634971!16s%2Fg%2F11f401ttjr?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="event-link">
+              <a href="https://www.google.com/maps/place/Kishan+Farm+and+Party+Plot/@22.8720514,72.8778504,8z/data=!4m6!3m5!1s0x395e8175970b78f9:0x9213f8dd1b4bdcbd!8m2!3d23.1145226!4d72.634971!16s%2Fg%2F11f401ttjr?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="event-link" data-i18n="getDirectionsArrow">
                 Get Directions &rarr;
               </a>
             </div>
@@ -1664,18 +1765,18 @@ Functions (in exact order):
 
           <!-- 4. Garba -->
           <article class="event-item reveal" style="--stagger: 170ms;">
-            <div class="event-marker" aria-hidden="true">4</div>
+            <div class="event-marker" aria-hidden="true" data-i18n="ev4Num">4</div>
             <div class="event-card">
               <div class="event-top">
-                <h3 class="event-name">Garba</h3>
-                <span class="event-time-badge">9:00 PM</span>
+                <h3 class="event-name" data-i18n="ev4Name">Garba</h3>
+                <span class="event-time-badge" data-i18n="ev4Time">9:00 PM</span>
               </div>
               <p class="event-meta">
-                <span><strong>Date:</strong> 10 Feb 2027</span>
-                <span><strong>Day:</strong> Wednesday</span>
-                <span><strong>Venue:</strong> Kishan Farm &amp; Partyplot</span>
+                <span><strong data-i18n="metaDate">Date:</strong> <span data-i18n="ev4Date">10 Feb 2027</span></span>
+                <span><strong data-i18n="metaDay">Day:</strong> <span data-i18n="ev4Day">Wednesday</span></span>
+                <span><strong data-i18n="metaVenue">Venue:</strong> <span data-i18n="venueName">Kishan Farm &amp; Partyplot</span></span>
               </p>
-              <a href="https://www.google.com/maps/place/Kishan+Farm+and+Party+Plot/@22.8720514,72.8778504,8z/data=!4m6!3m5!1s0x395e8175970b78f9:0x9213f8dd1b4bdcbd!8m2!3d23.1145226!4d72.634971!16s%2Fg%2F11f401ttjr?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="event-link">
+              <a href="https://www.google.com/maps/place/Kishan+Farm+and+Party+Plot/@22.8720514,72.8778504,8z/data=!4m6!3m5!1s0x395e8175970b78f9:0x9213f8dd1b4bdcbd!8m2!3d23.1145226!4d72.634971!16s%2Fg%2F11f401ttjr?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="event-link" data-i18n="getDirectionsArrow">
                 Get Directions &rarr;
               </a>
             </div>
@@ -1683,18 +1784,18 @@ Functions (in exact order):
 
           <!-- 5. Wedding -->
           <article class="event-item reveal" style="--stagger: 210ms;">
-            <div class="event-marker" aria-hidden="true">5</div>
+            <div class="event-marker" aria-hidden="true" data-i18n="ev5Num">5</div>
             <div class="event-card">
               <div class="event-top">
-                <h3 class="event-name">Wedding</h3>
-                <span class="event-time-badge">7:30 PM</span>
+                <h3 class="event-name" data-i18n="ev5Name">Wedding</h3>
+                <span class="event-time-badge" data-i18n="ev5Time">7:30 PM</span>
               </div>
               <p class="event-meta">
-                <span><strong>Date:</strong> 10 Feb 2027</span>
-                <span><strong>Day:</strong> Thrusday</span>
-                <span><strong>Venue:</strong> Kishan Farm &amp; Partyplot</span>
+                <span><strong data-i18n="metaDate">Date:</strong> <span data-i18n="ev5Date">10 Feb 2027</span></span>
+                <span><strong data-i18n="metaDay">Day:</strong> <span data-i18n="ev5Day">Thrusday</span></span>
+                <span><strong data-i18n="metaVenue">Venue:</strong> <span data-i18n="venueName">Kishan Farm &amp; Partyplot</span></span>
               </p>
-              <a href="https://www.google.com/maps/place/Kishan+Farm+and+Party+Plot/@22.8720514,72.8778504,8z/data=!4m6!3m5!1s0x395e8175970b78f9:0x9213f8dd1b4bdcbd!8m2!3d23.1145226!4d72.634971!16s%2Fg%2F11f401ttjr?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="event-link">
+              <a href="https://www.google.com/maps/place/Kishan+Farm+and+Party+Plot/@22.8720514,72.8778504,8z/data=!4m6!3m5!1s0x395e8175970b78f9:0x9213f8dd1b4bdcbd!8m2!3d23.1145226!4d72.634971!16s%2Fg%2F11f401ttjr?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="event-link" data-i18n="getDirectionsArrow">
                 Get Directions &rarr;
               </a>
             </div>
@@ -1707,41 +1808,41 @@ Functions (in exact order):
     <section id="album" class="band-tinted">
       <div class="container">
         <header class="section-head reveal">
-          <p class="eyebrow">Cherished Memories</p>
-          <h2 class="section-title">Moments Together</h2>
+          <p class="eyebrow" data-i18n="albumEyebrow">Cherished Memories</p>
+          <h2 class="section-title" data-i18n="albumTitle">Moments Together</h2>
           <div class="ornate-divider" aria-hidden="true">
             <svg width="24" height="18" viewBox="0 0 24 18"><path d="M12 2 L16 9 L12 16 L8 9 Z" fill="#B8862D"/></svg>
           </div>
         </header>
 
         <div class="album-grid">
-          <button type="button" class="photo-btn reveal" data-index="0" style="--stagger: 40ms;" aria-label="Open photo 1 of 5 in lightbox">
+          <button type="button" class="photo-btn reveal" data-index="0" style="--stagger: 40ms;" aria-label="Open photo 1 of 5 in lightbox" data-i18n-aria="openPhoto1">
             <div class="photo-frame">
-              <img src="photo1.jpg" alt="Shweta Lakhmani in coral lehenga and Mohit Ramani in navy bandhgala smiling at each other" class="crop-p1" loading="lazy">
+              <img src="photo1.jpg" alt="Shweta Lakhmani in coral lehenga and Mohit Ramani in navy bandhgala smiling at each other" data-i18n-alt="photo1Alt" class="crop-p1" loading="lazy">
             </div>
           </button>
 
-          <button type="button" class="photo-btn reveal" data-index="1" style="--stagger: 90ms;" aria-label="Open photo 2 of 5 in lightbox">
+          <button type="button" class="photo-btn reveal" data-index="1" style="--stagger: 90ms;" aria-label="Open photo 2 of 5 in lightbox" data-i18n-aria="openPhoto2">
             <div class="photo-frame">
-              <img src="photo2.jpg" alt="Shweta Lakhmani and Mohit Ramani walking arm in arm beneath pink bougainvillea" class="crop-p2" loading="lazy">
+              <img src="photo2.jpg" alt="Shweta Lakhmani and Mohit Ramani walking arm in arm beneath pink bougainvillea" data-i18n-alt="photo2Alt" class="crop-p2" loading="lazy">
             </div>
           </button>
 
-          <button type="button" class="photo-btn reveal" data-index="2" style="--stagger: 140ms;" aria-label="Open photo 3 of 5 in lightbox">
+          <button type="button" class="photo-btn reveal" data-index="2" style="--stagger: 140ms;" aria-label="Open photo 3 of 5 in lightbox" data-i18n-aria="openPhoto3">
             <div class="photo-frame">
-              <img src="photo3.jpg" alt="Close-up portrait of Shweta Lakhmani smiling with Mohit Ramani beside her" class="crop-p3" loading="lazy">
+              <img src="photo3.jpg" alt="Close-up portrait of Shweta Lakhmani smiling with Mohit Ramani beside her" data-i18n-alt="photo3Alt" class="crop-p3" loading="lazy">
             </div>
           </button>
 
-          <button type="button" class="photo-btn reveal" data-index="3" style="--stagger: 190ms;" aria-label="Open photo 4 of 5 in lightbox">
+          <button type="button" class="photo-btn reveal" data-index="3" style="--stagger: 190ms;" aria-label="Open photo 4 of 5 in lightbox" data-i18n-aria="openPhoto4">
             <div class="photo-frame">
-              <img src="photo4.jpg" alt="Black and white portrait of Mohit Ramani and Shweta Lakhmani embracing" class="crop-p4" loading="lazy">
+              <img src="photo4.jpg" alt="Black and white portrait of Mohit Ramani and Shweta Lakhmani embracing" data-i18n-alt="photo4Alt" class="crop-p4" loading="lazy">
             </div>
           </button>
 
-          <button type="button" class="photo-btn album-item-wide reveal" data-index="4" style="--stagger: 240ms;" aria-label="Open photo 5 of 5 in lightbox">
+          <button type="button" class="photo-btn album-item-wide reveal" data-index="4" style="--stagger: 240ms;" aria-label="Open photo 5 of 5 in lightbox" data-i18n-aria="openPhoto5">
             <div class="photo-frame">
-              <img src="photo5.jpg" alt="Mohit Ramani and Shweta Lakhmani touching foreheads and holding hands outdoors" class="crop-p5" loading="lazy">
+              <img src="photo5.jpg" alt="Mohit Ramani and Shweta Lakhmani touching foreheads and holding hands outdoors" data-i18n-alt="photo5Alt" class="crop-p5" loading="lazy">
             </div>
           </button>
         </div>
@@ -1751,30 +1852,32 @@ Functions (in exact order):
   </main>
 
   <!-- ==========================================================================
-       SECTION 5.8: FOOTER WITH FULL-LENGTH COUPLE CARICATURE, RSVP & LANTERNS
+       SECTION 5.8: FOOTER WITH COUPLE PHOTO MEDALLION, RSVP & LANTERNS
        ========================================================================== -->
   <footer class="site-footer" id="footer">
     <div class="container">
       <!-- Couple Portrait Medallion -->
       <div class="footer-couple-art reveal">
-        <img src="photo5.jpg" alt="Shweta Lakhmani and Mohit Ramani together" loading="lazy">
+        <img src="photo5.jpg" alt="Shweta Lakhmani and Mohit Ramani together" data-i18n-alt="footerCoupleAlt" loading="lazy">
       </div>
 
-      <h2 class="footer-names reveal">Shweta Lakhmani &amp; Mohit Ramani</h2>
-      <p class="footer-date-venue reveal">11 February 2027, 11:00 PM IST &bull; Kishan Farm &amp; Partyplot</p>
-      <p class="footer-families reveal">With love, Hiteshbhai Lakhmani &amp; Shobhnaben Lakhmani &amp; full Lakhmani Family</p>
+      <h2 class="footer-names reveal" data-i18n="coupleFullNames">Shweta Lakhmani &amp; Mohit Ramani</h2>
+      <p class="footer-date-venue reveal" data-i18n="footerDateVenue">11 February 2027, 11:00 PM IST &bull; Kishan Farm &amp; Partyplot</p>
+      <p class="footer-families reveal" data-i18n="footerFamilies">With love, Hiteshbhai Lakhmani &amp; Shobhnaben Lakhmani &amp; full Lakhmani Family</p>
 
       <div class="footer-actions reveal">
         <a
+          id="rsvp-whatsapp-link"
           href="https://wa.me/919879217727?text=Hi%2C%20I%20will%20attend%20the%20wedding%20of%20Shweta%20Lakhmani%20and%20Mohit%20Ramani."
           target="_blank"
           rel="noopener noreferrer"
           class="btn btn-whatsapp"
+          data-i18n="footerRsvp"
         >
           RSVP on WhatsApp: +91 98792 17727(Hiteshbhai)
         </a>
 
-        <button type="button" id="release-lantern-btn" class="btn btn-lantern">
+        <button type="button" id="release-lantern-btn" class="btn btn-lantern" data-i18n="releaseLantern">
           Release a Wish Lantern
         </button>
       </div>
@@ -1784,17 +1887,17 @@ Functions (in exact order):
   <!-- ==========================================================================
        LIGHTBOX MODAL (SECTION 5.7)
        ========================================================================== -->
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Couple photo viewer" hidden>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Couple photo viewer" data-i18n-aria="lightboxAria" hidden>
     <div class="lightbox-top">
       <span id="lightbox-counter" class="lightbox-counter">1 / 5</span>
-      <button type="button" id="lightbox-close" class="lightbox-icon-btn" aria-label="Close photo viewer">&times;</button>
+      <button type="button" id="lightbox-close" class="lightbox-icon-btn" aria-label="Close photo viewer" data-i18n-aria="lightboxCloseAria">&times;</button>
     </div>
     <div class="lightbox-stage" id="lightbox-stage">
       <img id="lightbox-img" src="" alt="">
     </div>
     <div class="lightbox-controls-mobile">
-      <button type="button" id="lightbox-prev" class="lightbox-icon-btn" aria-label="Previous photo">&#8592;</button>
-      <button type="button" id="lightbox-next" class="lightbox-icon-btn" aria-label="Next photo">&#8594;</button>
+      <button type="button" id="lightbox-prev" class="lightbox-icon-btn" aria-label="Previous photo" data-i18n-aria="lightboxPrevAria">&#8592;</button>
+      <button type="button" id="lightbox-next" class="lightbox-icon-btn" aria-label="Next photo" data-i18n-aria="lightboxNextAria">&#8594;</button>
     </div>
   </div>
 
@@ -1804,6 +1907,220 @@ Functions (in exact order):
 
       const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
       let prefersReducedMotion = reducedMotionQuery.matches;
+
+      /* ========================================================================
+         0. MULTILINGUAL SYSTEM (ENGLISH DEFAULT / GUJARATI UNICODE)
+         ======================================================================== */
+      let currentLang = 'en';
+
+      const translations = {
+        en: {
+          docTitle: 'Shweta Lakhmani & Mohit Ramani — Wedding Invitation',
+          envelopeDialogAria: 'Wedding Invitation Seal',
+          blessing: 'Shree Ganeshaya Namah',
+          coupleFullNames: 'Shweta Lakhmani & Mohit Ramani',
+          sealInitials: 'S&M',
+          sealAria: 'Open wedding invitation sealed with S&M',
+          envelopeHint: 'Tap the wax seal or press Enter to open the invitation',
+          heroSubtitle: 'Wedding Invitation',
+          brideName: 'Shweta Lakhmani',
+          heroAmp: '&',
+          groomName: 'Mohit Ramani',
+          mainDateTime: '11 February 2027, 11:00 PM IST',
+          saveTheDate: 'Save the Date',
+          scrollHint: 'Scroll to Explore',
+          coupleEyebrow: 'With Blessings & Joy',
+          coupleTitle: 'The Bride & The Groom',
+          roleBride: 'The Bride',
+          roleGroom: 'The Groom',
+          bridePortraitAlt: 'Solo portrait of Bride Shweta Lakhmani',
+          groomPortraitAlt: 'Solo portrait of Groom Mohit Ramani',
+          cdEyebrow: 'Counting Every Moment',
+          cdTitle: 'Until the Wedding Celebration',
+          cdDays: 'Days',
+          cdHours: 'Hours',
+          cdMins: 'Minutes',
+          cdSecs: 'Seconds',
+          justMarried: 'Just Married',
+          venueEyebrow: 'Where We Gather',
+          venueTitle: 'Venue & Details',
+          labelDate: 'Date',
+          venueDate: '11 February 2027',
+          labelTime: 'Time',
+          venueTime: '11:00 PM IST',
+          labelVenue: 'Venue',
+          venueName: 'Kishan Farm & Partyplot',
+          venueAddress: 'Near EDI & Sardar Patel Ring Road Circle, Bhat, GIDC Bhat, Bhat, Ahmedabad / Gandhinagar, Gujarat 382428',
+          addCalendar: 'Add to Calendar (.ics)',
+          getDirections: 'Get Directions',
+          getDirectionsArrow: 'Get Directions →',
+          mapAria: 'Open Kishan Farm & Partyplot in Google Maps',
+          mapRingRoad: 'S.P. Ring Road Circle',
+          mapArea: 'Bhat / GIDC Bhat',
+          mapCaption: 'Kishan Farm & Partyplot — Bhat, Ahmedabad / Gandhinagar',
+          mapOpen: 'Open in Google Maps →',
+          eventsEyebrow: 'Sacred Ceremonies',
+          eventsTitle: 'Wedding Functions',
+          metaDate: 'Date:',
+          metaDay: 'Day:',
+          metaVenue: 'Venue:',
+          ev1Num: '1', ev1Name: 'Ganesh Pujan', ev1Time: '8:00 PM', ev1Date: '10 Feb 2027', ev1Day: 'Wednesday',
+          ev2Num: '2', ev2Name: 'Mameru', ev2Time: '10:00 AM', ev2Date: '10 Feb 2027', ev2Day: 'Wednesday',
+          ev3Num: '3', ev3Name: 'Haldi', ev3Time: '2:00 AM', ev3Date: '10 Feb 2027', ev3Day: 'Wednesday',
+          ev4Num: '4', ev4Name: 'Garba', ev4Time: '9:00 PM', ev4Date: '10 Feb 2027', ev4Day: 'Wednesday',
+          ev5Num: '5', ev5Name: 'Wedding', ev5Time: '7:30 PM', ev5Date: '10 Feb 2027', ev5Day: 'Thrusday',
+          albumEyebrow: 'Cherished Memories',
+          albumTitle: 'Moments Together',
+          openPhoto1: 'Open photo 1 of 5 in lightbox',
+          openPhoto2: 'Open photo 2 of 5 in lightbox',
+          openPhoto3: 'Open photo 3 of 5 in lightbox',
+          openPhoto4: 'Open photo 4 of 5 in lightbox',
+          openPhoto5: 'Open photo 5 of 5 in lightbox',
+          photo1Alt: 'Shweta Lakhmani in coral lehenga and Mohit Ramani in navy bandhgala smiling at each other',
+          photo2Alt: 'Shweta Lakhmani and Mohit Ramani walking arm in arm beneath pink bougainvillea',
+          photo3Alt: 'Close-up portrait of Shweta Lakhmani smiling with Mohit Ramani beside her',
+          photo4Alt: 'Black and white portrait of Mohit Ramani and Shweta Lakhmani embracing',
+          photo5Alt: 'Mohit Ramani and Shweta Lakhmani touching foreheads and holding hands outdoors',
+          footerCoupleAlt: 'Shweta Lakhmani and Mohit Ramani together',
+          footerDateVenue: '11 February 2027, 11:00 PM IST • Kishan Farm & Partyplot',
+          footerFamilies: 'With love, Hiteshbhai Lakhmani & Shobhnaben Lakhmani & full Lakhmani Family',
+          footerRsvp: 'RSVP on WhatsApp: +91 98792 17727(Hiteshbhai)',
+          waText: 'Hi, I will attend the wedding of Shweta Lakhmani and Mohit Ramani.',
+          releaseLantern: 'Release a Wish Lantern',
+          lightboxAria: 'Couple photo viewer',
+          lightboxCloseAria: 'Close photo viewer',
+          lightboxPrevAria: 'Previous photo',
+          lightboxNextAria: 'Next photo'
+        },
+        gu: {
+          docTitle: 'શ્વેતા લખમાણી અને મોહિત રામાણી — શુભ લગ્ન આમંત્રણ',
+          envelopeDialogAria: 'લગ્ન આમંત્રણ મુદ્રા',
+          blessing: 'શ્રી ગણેશાય નમઃ',
+          coupleFullNames: 'શ્વેતા લખમાણી અને મોહિત રામાણી',
+          sealInitials: 'શ્વે · મો',
+          sealAria: 'શ્વે · મો મુદ્રા ખોલીને શુભ લગ્ન આમંત્રણ જુઓ',
+          envelopeHint: 'આમંત્રણ ખોલવા માટે મુદ્રા પર ટૅપ કરો અથવા Enter દબાવો',
+          heroSubtitle: 'સહર્ષ શુભ લગ્ન નિમંત્રણ',
+          brideName: 'શ્વેતા લખમાણી',
+          heroAmp: 'અને',
+          groomName: 'મોહિત રામાણી',
+          mainDateTime: '૧૧ ફેબ્રુઆરી ૨૦૨૭, રાત્રે ૧૧:૦૦ કલાકે (IST)',
+          saveTheDate: 'તારીખ સાચવો',
+          scrollHint: 'આગળ જોવા માટે નીચે સ્ક્રોલ કરો',
+          coupleEyebrow: 'સ્નેહ અને વડીલોના આશીર્વાદ સહ',
+          coupleTitle: 'સૌ. કાં. વધૂ અને ચિ. વરરાજા',
+          roleBride: 'વધૂ',
+          roleGroom: 'વરરાજા',
+          bridePortraitAlt: 'વધૂ શ્વેતા લખમાણીનું એકલ છબીચિત્ર',
+          groomPortraitAlt: 'વરરાજા મોહિત રામાણીનું એકલ છબીચિત્ર',
+          cdEyebrow: 'દરેક પળની મંગલ પ્રતીક્ષા',
+          cdTitle: 'શુભ લગ્નોત્સવની ઘડીઓ',
+          cdDays: 'દિવસ',
+          cdHours: 'કલાક',
+          cdMins: 'મિનિટ',
+          cdSecs: 'સેકન્ડ',
+          justMarried: 'શુભ પરિણય સંપન્ન',
+          venueEyebrow: 'માંગલિક સ્થળ',
+          venueTitle: 'શુભ સ્થળ અને વિગતો',
+          labelDate: 'તારીખ',
+          venueDate: '૧૧ ફેબ્રુઆરી ૨૦૨૭',
+          labelTime: 'સમય',
+          venueTime: 'રાત્રે ૧૧:૦૦ કલાકે (IST)',
+          labelVenue: 'સ્થળ',
+          venueName: 'કિશન ફાર્મ એન્ડ પાર્ટીપ્લોટ',
+          venueAddress: 'ઇડીઆઈ (EDI) અને સરદાર પટેલ રિંગ રોડ સર્કલ પાસે, ભાટ, જીઆઈડીસી ભાટ, અમદાવાદ / ગાંધીનગર, ગુજરાત ૩૮૨૪૨૮',
+          addCalendar: 'કૅલેન્ડરમાં ઉમેરો (.ics)',
+          getDirections: 'દિશા-નિર્દેશ મેળવો',
+          getDirectionsArrow: 'દિશા-નિર્દેશ મેળવો →',
+          mapAria: 'ગૂગલ મેપ્સમાં કિશન ફાર્મ એન્ડ પાર્ટીપ્લોટ ખોલો',
+          mapRingRoad: 'એસ.પી. રિંગ રોડ સર્કલ',
+          mapArea: 'ભાટ / જીઆઈડીસી ભાટ',
+          mapCaption: 'કિશન ફાર્મ એન્ડ પાર્ટીપ્લોટ — ભાટ, અમદાવાદ / ગાંધીનગર',
+          mapOpen: 'ગૂગલ મેપ્સમાં ખોલો →',
+          eventsEyebrow: 'માંગલિક પ્રસંગો',
+          eventsTitle: 'શુભ પ્રસંગોની રૂપરેખા',
+          metaDate: 'તારીખ:',
+          metaDay: 'વાર:',
+          metaVenue: 'સ્થળ:',
+          ev1Num: '૧', ev1Name: 'ગણેશ પૂજન', ev1Time: 'રાત્રે ૮:૦૦ કલાકે', ev1Date: '૧૦ ફેબ્રુઆરી ૨૦૨૭', ev1Day: 'બુધવાર',
+          ev2Num: '૨', ev2Name: 'મામેરું', ev2Time: 'સવારે ૧૦:૦૦ કલાકે', ev2Date: '૧૦ ફેબ્રુઆરી ૨૦૨૭', ev2Day: 'બુધવાર',
+          ev3Num: '૩', ev3Name: 'હલ્દી', ev3Time: 'રાત્રે ૨:૦૦ કલાકે (2:00 AM)', ev3Date: '૧૦ ફેબ્રુઆરી ૨૦૨૭', ev3Day: 'બુધવાર',
+          ev4Num: '૪', ev4Name: 'ગરબા', ev4Time: 'રાત્રે ૯:૦૦ કલાકે', ev4Date: '૧૦ ફેબ્રુઆરી ૨૦૨૭', ev4Day: 'બુધવાર',
+          ev5Num: '૫', ev5Name: 'શુભ લગ્ન', ev5Time: 'સાંજે ૭:૩૦ કલાકે', ev5Date: '૧૦ ફેબ્રુઆરી ૨૦૨૭', ev5Day: 'ગુરુવાર',
+          albumEyebrow: 'મધુર સ્મૃતિઓ',
+          albumTitle: 'સાથે વિતાવેલી પળો',
+          openPhoto1: 'છબીદર્શકમાં છબી ૧ / ૫ ખોલો',
+          openPhoto2: 'છબીદર્શકમાં છબી ૨ / ૫ ખોલો',
+          openPhoto3: 'છબીદર્શકમાં છબી ૩ / ૫ ખોલો',
+          openPhoto4: 'છબીદર્શકમાં છબી ૪ / ૫ ખોલો',
+          openPhoto5: 'છબીદર્શકમાં છબી ૫ / ૫ ખોલો',
+          photo1Alt: 'શ્વેતા લખમાણી કોરલ લહેંગામાં અને મોહિત રામાણી નેવી બંધગલામાં એકબીજાને સ્મિત આપતા',
+          photo2Alt: 'શ્વેતા લખમાણી અને મોહિત રામાણી ગુલાબી બોગનવેલિયા નીચે હાથમાં હાથ નાખીને ચાલતા',
+          photo3Alt: 'શ્વેતા લખમાણીના સ્મિત સાથે મોહિત રામાણીનું નજીકનું છબીચિત્ર',
+          photo4Alt: 'મોહિત રામાણી અને શ્વેતા લખમાણીનું બ્લેક એન્ડ વ્હાઇટ સ્નેહભર્યું છબીચિત્ર',
+          photo5Alt: 'મોહિત રામાણી અને શ્વેતા લખમાણી બહાર હાથ પકડીને એકબીજાની નજીક ઊભેલા',
+          footerCoupleAlt: 'શ્વેતા લખમાણી અને મોહિત રામાણીની સાથે છબી',
+          footerDateVenue: '૧૧ ફેબ્રુઆરી ૨૦૨૭, રાત્રે ૧૧:૦૦ કલાકે (IST) • કિશન ફાર્મ એન્ડ પાર્ટીપ્લોટ',
+          footerFamilies: 'સ્નેહાધીન, હિતેશભાઈ લખમાણી, શોભનાબેન લખમાણી અને સમસ્ત લખમાણી પરિવાર',
+          footerRsvp: 'વોટ્સએપ દ્વારા RSVP: +91 98792 17727 (હિતેશભાઈ)',
+          waText: 'નમસ્તે, હું શ્વેતા લખમાણી અને મોહિત રામાણીના શુભ લગ્નમાં ઉપસ્થિત રહીશ.',
+          releaseLantern: 'શુભેચ્છા દીપક પ્રગટાવો',
+          lightboxAria: 'દંપતી છબીદર્શક',
+          lightboxCloseAria: 'છબીદર્શક બંધ કરો',
+          lightboxPrevAria: 'પાછલી છબી',
+          lightboxNextAria: 'આગલી છબી'
+        }
+      };
+
+      const langBtnEn = document.getElementById('lang-btn-en');
+      const langBtnGu = document.getElementById('lang-btn-gu');
+      const rsvpLink = document.getElementById('rsvp-whatsapp-link');
+
+      function setLanguage(lang) {
+        if (!translations[lang]) return;
+        currentLang = lang;
+        const dict = translations[lang];
+
+        document.documentElement.lang = lang;
+        document.title = dict.docTitle;
+
+        langBtnEn.setAttribute('aria-pressed', String(lang === 'en'));
+        langBtnGu.setAttribute('aria-pressed', String(lang === 'gu'));
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.dataset.i18n;
+          if (dict[key] !== undefined) el.textContent = dict[key];
+        });
+
+        document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+          const key = el.dataset.i18nAria;
+          if (dict[key] !== undefined) el.setAttribute('aria-label', dict[key]);
+        });
+
+        document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+          const key = el.dataset.i18nAlt;
+          if (dict[key] !== undefined) el.setAttribute('alt', dict[key]);
+        });
+
+        if (rsvpLink) {
+          rsvpLink.href = 'https://wa.me/919879217727?text=' + encodeURIComponent(dict.waText);
+        }
+
+        if (typeof updateCountdown === 'function') {
+          updateCountdown();
+        }
+
+        if (!lightbox.hidden) {
+          renderLightboxPhoto();
+        }
+
+        if (typeof rebuildFlightPath === 'function') {
+          requestAnimationFrame(rebuildFlightPath);
+        }
+      }
+
+      langBtnEn.addEventListener('click', () => setLanguage('en'));
+      langBtnGu.addEventListener('click', () => setLanguage('gu'));
 
       /* ========================================================================
          1. OPENING ENVELOPE REVEAL (SECTION 5.1)
@@ -1893,10 +2210,14 @@ Functions (in exact order):
         const hours = Math.floor((totalSec % 86400) / 3600);
         const mins = Math.floor((totalSec % 3600) / 60);
         const secs = totalSec % 60;
-        cdDays.textContent = String(days).padStart(2, '0');
-        cdHours.textContent = String(hours).padStart(2, '0');
-        cdMins.textContent = String(mins).padStart(2, '0');
-        cdSecs.textContent = String(secs).padStart(2, '0');
+        const fmt = (n) => {
+          const s = String(n).padStart(2, '0');
+          return currentLang === 'gu' ? toGuDigits(s) : s;
+        };
+        cdDays.textContent = fmt(days);
+        cdHours.textContent = fmt(hours);
+        cdMins.textContent = fmt(mins);
+        cdSecs.textContent = fmt(secs);
       }
       updateCountdown();
       setInterval(updateCountdown, 1000);
@@ -1986,11 +2307,18 @@ Functions (in exact order):
       let lastTriggerBtn = null;
       let touchStartX = 0;
 
+      function toGuDigits(str) {
+        return String(str).replace(/\d/g, (d) => '૦૧૨૩૪૫૬૭૮૯'[d]);
+      }
+
       function renderLightboxPhoto() {
         const item = photos[activePhotoIdx];
+        const dict = translations[currentLang] || translations.en;
+        const altKey = 'photo' + (activePhotoIdx + 1) + 'Alt';
         lightboxImg.src = item.src;
-        lightboxImg.alt = item.alt;
-        lightboxCounter.textContent = (activePhotoIdx + 1) + ' / ' + photos.length;
+        lightboxImg.alt = dict[altKey] || item.alt;
+        const counterText = (activePhotoIdx + 1) + ' / ' + photos.length;
+        lightboxCounter.textContent = currentLang === 'gu' ? toGuDigits(counterText) : counterText;
       }
 
       function openLightbox(idx, trigger) {

@@ -83,7 +83,11 @@ Functions (in chronological order):
     html[lang="gu"] .count-label,
     html[lang="gu"] .info-label,
     html[lang="gu"] .event-link,
-    html[lang="gu"] .lightbox-counter {
+    html[lang="gu"] .lightbox-counter,
+    html[lang="gu"] .day-panchang-banner,
+    html[lang="gu"] .wedding-mantra,
+    html[lang="gu"] .wedding-panchang-pill,
+    html[lang="gu"] .footer-love-heading {
       letter-spacing: 0.02em;
       text-transform: none;
     }
@@ -1106,6 +1110,246 @@ Functions (in chronological order):
       transform: translateY(-1px);
     }
 
+    /* Vikram Samvat Day Header before 10th Feb timeline */
+    .day-panchang-banner {
+      max-width: 760px;
+      margin: 0 auto 28px;
+      padding: 14px 20px;
+      text-align: center;
+      background: linear-gradient(135deg, #FFFDF7 0%, #F7ECDA 100%);
+      border: 1.5px solid var(--gold-soft);
+      border-radius: var(--radius-pill);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--maroon-deep);
+      box-shadow: 0 6px 18px rgba(74, 13, 24, 0.06);
+    }
+
+    /* Mameru & Haldi Special Card Accents */
+    .event-card--mameru {
+      background: linear-gradient(155deg, #FFFDF9 0%, #F9EFE0 100%);
+      border-color: var(--gold-soft);
+    }
+
+    .event-card--haldi {
+      background: linear-gradient(155deg, #FFFDF2 0%, #FDF2CC 100%);
+      border-color: #DFBC57;
+      box-shadow: 0 14px 36px rgba(184, 134, 45, 0.14);
+    }
+
+    .event-card--haldi .event-time-badge {
+      background: #FBF0C4;
+      border-color: #DFBC57;
+      color: #6B440B;
+    }
+
+    .event-quote-box {
+      margin: 14px 0 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(255, 253, 249, 0.72);
+      border: 1px solid rgba(212, 175, 90, 0.45);
+      border-left: 3.5px solid var(--gold-antique);
+    }
+
+    .event-card--haldi .event-quote-box {
+      background: rgba(255, 252, 236, 0.85);
+      border-color: rgba(212, 168, 42, 0.48);
+      border-left-color: #C99118;
+    }
+
+    .event-quote-text {
+      margin: 0;
+      font-style: italic;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--maroon-deep);
+    }
+
+    .haldi-host {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0 0;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(201, 145, 24, 0.45);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: #6B440B;
+    }
+
+    .mameru-names {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 10px 0 0;
+      border-top: 1px dashed rgba(184, 134, 45, 0.42);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    @media (min-width: 600px) {
+      .mameru-names {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px 18px;
+      }
+    }
+
+    .mameru-names li {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-body);
+    }
+
+    /* ==========================================================================
+       11B. SEPARATE WEDDING CEREMONY SECTION (MAIN HIGHLIGHT)
+       ========================================================================== */
+    .wedding-highlight-card {
+      position: relative;
+      max-width: 840px;
+      margin-inline: auto;
+      padding: clamp(28px, 5vw, 52px) clamp(20px, 5vw, 44px);
+      background: linear-gradient(165deg, #FFFDF9 0%, #FAF0DE 100%);
+      border: 2px solid var(--gold-soft);
+      border-radius: 26px;
+      box-shadow: 0 22px 54px rgba(74, 13, 24, 0.12), inset 0 0 0 8px rgba(184, 134, 45, 0.08);
+      text-align: center;
+    }
+
+    .wedding-mantra {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--maroon-rich);
+      margin: 0 0 10px;
+    }
+
+    .wedding-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 5.5vw, 3.25rem);
+      font-weight: 700;
+      color: var(--maroon-deep);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .wedding-families {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: center;
+      margin: 26px auto;
+      padding: 22px 18px;
+      background: rgba(255, 253, 249, 0.78);
+      border: 1px solid var(--gold-hairline);
+      border-radius: 16px;
+    }
+
+    @media (min-width: 680px) {
+      .wedding-families {
+        grid-template-columns: 1fr auto 1fr;
+        gap: 20px;
+        padding: 26px 28px;
+      }
+    }
+
+    .wedding-family-line {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-body);
+      line-height: 1.55;
+    }
+
+    .wedding-party-name {
+      margin: 8px 0 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 3.6vw, 2rem);
+      font-weight: 700;
+      color: var(--maroon-deep);
+      line-height: 1.25;
+    }
+
+    .wedding-with-pill {
+      display: inline-grid;
+      place-items: center;
+      min-width: 54px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--maroon-deep);
+      border: 1px solid var(--gold-soft);
+      color: #FDE5A8;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.0625rem;
+      font-weight: 600;
+      justify-self: center;
+    }
+
+    .wedding-panchang-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 14px;
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-sand);
+      border: 1px solid var(--gold-antique);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--maroon-deep);
+      margin: 0 0 12px;
+    }
+
+    .wedding-auspicious-day {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 3.2vw, 1.65rem);
+      font-weight: 700;
+      color: var(--maroon-rich);
+      margin: 0 0 18px;
+    }
+
+    .wedding-prose {
+      max-width: 660px;
+      margin: 0 auto 14px;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--text-body);
+    }
+
+    .wedding-details-card {
+      margin-top: 28px;
+      text-align: left;
+      background: var(--surface-vellum);
+      border: 1.5px solid var(--gold-soft);
+      border-radius: var(--radius-card);
+      padding: 24px 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .wedding-details-list {
+      list-style: none;
+      margin: 12px 0 16px;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      font-size: 0.9375rem;
+      color: var(--text-body);
+    }
+
+    @media (min-width: 600px) {
+      .wedding-details-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px 20px;
+      }
+    }
+
     /* ==========================================================================
        12. SECTION 5.7: PHOTO ALBUM & LIGHTBOX
        ========================================================================== */
@@ -1300,12 +1544,44 @@ Functions (in chronological order):
       margin: 0 0 18px;
     }
 
-    .footer-families {
-      max-width: 640px;
-      margin: 0 auto 28px;
-      font-size: 1.0625rem;
-      font-style: italic;
+    .footer-love-card {
+      max-width: 680px;
+      margin: 0 auto 30px;
+      padding: 24px 20px;
+      border-radius: var(--radius-card);
+      background: rgba(255, 248, 232, 0.07);
+      border: 1px solid rgba(212, 175, 90, 0.42);
+    }
+
+    .footer-love-heading {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin: 0 0 16px;
+    }
+
+    .footer-family-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 1rem;
       color: #FCECD0;
+    }
+
+    .footer-family-list li {
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(212, 175, 90, 0.18);
+    }
+
+    .footer-family-list li:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
     }
 
     .footer-actions {
@@ -1706,6 +1982,10 @@ Functions (in chronological order):
           </div>
         </header>
 
+        <div class="day-panchang-banner reveal" data-i18n="day1Panchang">
+          Vikram Samvat 2083 &bull; Maha Sud &ndash; 4 &bull; Wednesday, 10th February 2027
+        </div>
+
         <div class="timeline">
           <!-- 1. Ganesh Pujan -->
           <article class="event-item reveal" style="--stagger: 50ms;">
@@ -1748,7 +2028,7 @@ Functions (in chronological order):
           <!-- 3. Mameru -->
           <article class="event-item reveal" style="--stagger: 130ms;">
             <div class="event-marker" aria-hidden="true" data-i18n="ev3Num">3</div>
-            <div class="event-card">
+            <div class="event-card event-card--mameru">
               <div class="event-top">
                 <h3 class="event-name" data-i18n="ev3Name">Mameru</h3>
                 <span class="event-time-badge" data-i18n="ev3Time">10:00 AM</span>
@@ -1758,6 +2038,15 @@ Functions (in chronological order):
                 <span><strong data-i18n="metaDay">Day:</strong> <span data-i18n="ev3Day">Wednesday</span></span>
                 <span><strong data-i18n="metaVenue">Venue:</strong> <span data-i18n="venueName">Kishan Farm &amp; Partyplot</span></span>
               </p>
+              <div class="event-quote-box">
+                <p class="event-quote-text" data-i18n="mameruQuote">“The most beautiful gift in any relationship is the love of Mameru… The Mokani family will grace this occasion with their heartfelt Mameru.”</p>
+                <ul class="mameru-names">
+                  <li data-i18n="mameruName1">Shri Naranbhai Pragjibhai Mokani (Nana)</li>
+                  <li data-i18n="mameruName2">Shri Vinodbhai Naranbhai Mokani (Mama)</li>
+                  <li data-i18n="mameruName3">Shri Ketanbhai Naranbhai Mokani (Mama)</li>
+                  <li data-i18n="mameruName4">Shri Ashokbhai Dharmshibhai Golaniya (Masa)</li>
+                </ul>
+              </div>
               <a href="https://www.google.com/maps/place/Kishan+Farm+and+Party+Plot/@22.8720514,72.8778504,8z/data=!4m6!3m5!1s0x395e8175970b78f9:0x9213f8dd1b4bdcbd!8m2!3d23.1145226!4d72.634971!16s%2Fg%2F11f401ttjr?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="event-link" data-i18n="getDirectionsArrow">
                 Get Directions &rarr;
               </a>
@@ -1767,7 +2056,7 @@ Functions (in chronological order):
           <!-- 4. Haldi Ceremony -->
           <article class="event-item reveal" style="--stagger: 170ms;">
             <div class="event-marker" aria-hidden="true" data-i18n="ev4Num">4</div>
-            <div class="event-card">
+            <div class="event-card event-card--haldi">
               <div class="event-top">
                 <h3 class="event-name" data-i18n="ev4Name">Haldi Ceremony</h3>
                 <span class="event-time-badge" data-i18n="ev4Time">4:00 PM</span>
@@ -1777,6 +2066,16 @@ Functions (in chronological order):
                 <span><strong data-i18n="metaDay">Day:</strong> <span data-i18n="ev4Day">Wednesday</span></span>
                 <span><strong data-i18n="metaVenue">Venue:</strong> <span data-i18n="venueName">Kishan Farm &amp; Partyplot</span></span>
               </p>
+              <div class="event-quote-box">
+                <p class="event-quote-text" data-i18n="haldiQuote">“The glow of Haldi, the love of family, and the joyful blessings of our beloved Fai Ba come together in a beautiful celebration…”</p>
+                <p class="haldi-host">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4" fill="#D99B1E"/>
+                    <path d="M12 2 C14 5, 14 7, 12 8 C10 7, 10 5, 12 2 Z M12 22 C14 19, 14 17, 12 16 C10 17, 10 19, 12 22 Z M2 12 C5 10, 7 10, 8 12 C7 14, 5 14, 2 12 Z M22 12 C19 10, 17 10, 16 12 C17 14, 19 14, 22 12 Z" fill="#E8B93D"/>
+                  </svg>
+                  <span data-i18n="haldiHost">Fai Ba Nitaben Ashokbhai Ranpara – Shubham</span>
+                </p>
+              </div>
               <a href="https://www.google.com/maps/place/Kishan+Farm+and+Party+Plot/@22.8720514,72.8778504,8z/data=!4m6!3m5!1s0x395e8175970b78f9:0x9213f8dd1b4bdcbd!8m2!3d23.1145226!4d72.634971!16s%2Fg%2F11f401ttjr?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="event-link" data-i18n="getDirectionsArrow">
                 Get Directions &rarr;
               </a>
@@ -1801,31 +2100,77 @@ Functions (in chronological order):
               </a>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
 
-          <!-- 6. Wedding Ceremony (Hast Melap) -->
-          <article class="event-item reveal" style="--stagger: 250ms;">
-            <div class="event-marker" aria-hidden="true" data-i18n="ev6Num">6</div>
-            <div class="event-card">
-              <div class="event-top">
-                <h3 class="event-name" data-i18n="ev6Name">Wedding Ceremony (Hast Melap)</h3>
-                <span class="event-time-badge" data-i18n="ev6Time">12:15 PM</span>
-              </div>
-              <p class="event-meta">
-                <span><strong data-i18n="metaDate">Date:</strong> <span data-i18n="ev6Date">11 Feb 2027</span></span>
-                <span><strong data-i18n="metaDay">Day:</strong> <span data-i18n="ev6Day">Thursday</span></span>
-                <span><strong data-i18n="metaVenue">Venue:</strong> <span data-i18n="venueName">Kishan Farm &amp; Partyplot</span></span>
+    <!-- ========================================================================
+         SEPARATE WEDDING SECTION (MAIN HIGHLIGHT — THURSDAY, 11 FEB 2027)
+         ======================================================================== -->
+    <section id="wedding-ceremony" class="band-tinted">
+      <div class="container">
+        <div class="wedding-highlight-card reveal">
+          <p class="wedding-mantra" data-i18n="wedMantra">With the divine blessings of Lord Ganesha,</p>
+          <h2 class="wedding-title" data-i18n="wedTitle">WEDDING CEREMONY</h2>
+          <div class="ornate-divider" aria-hidden="true">
+            <svg width="24" height="18" viewBox="0 0 24 18"><path d="M12 2 L16 9 L12 16 L8 9 Z" fill="#B8862D"/></svg>
+          </div>
+
+          <div class="wedding-families">
+            <div class="wedding-party">
+              <p class="wedding-family-line" data-i18n="wedBrideParents">
+                The beloved daughter of Shobhnaben and Shri Hiteshbhai Devjibhai Lakhmani
               </p>
-              <a href="https://www.google.com/maps/place/Kishan+Farm+and+Party+Plot/@22.8720514,72.8778504,8z/data=!4m6!3m5!1s0x395e8175970b78f9:0x9213f8dd1b4bdcbd!8m2!3d23.1145226!4d72.634971!16s%2Fg%2F11f401ttjr?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="event-link" data-i18n="getDirectionsArrow">
-                Get Directions &rarr;
-              </a>
+              <p class="wedding-party-name" data-i18n="brideName">Shweta Lakhmani</p>
             </div>
+            <span class="wedding-with-pill" data-i18n="wedWith">With</span>
+            <div class="wedding-party">
+              <p class="wedding-family-line" data-i18n="wedGroomParents">
+                The beloved son of Kailashben and Shri Nitinbhai Hirabhai Ramani
+              </p>
+              <p class="wedding-party-name" data-i18n="groomName">Mohit Ramani</p>
+            </div>
+          </div>
+
+          <div class="wedding-panchang-pill">
+            <span data-i18n="wedSamvat">Vikram Samvat 2083</span>
+            <span aria-hidden="true">&bull;</span>
+            <span data-i18n="wedTithi">Maha Sud – 5</span>
+          </div>
+
+          <p class="wedding-auspicious-day" data-i18n="wedDayLine">
+            On the auspicious day of Thursday, 11th February 2027
+          </p>
+
+          <p class="wedding-prose" data-i18n="wedProse1">
+            Amidst the melodious notes of the Shehnai and in the sacred presence of Agnidev, the couple shall take the seven sacred steps and solemnize their marriage during the auspicious Mangal Choghadiya.
+          </p>
+          <p class="wedding-prose" data-i18n="wedProse2">
+            We cordially invite you to grace the wedding of our beloved daughter, bless the newlyweds with your love and blessings, and become a cherished part of our joyous celebration.
+          </p>
+
+          <!-- PART 4: Wedding / Hast Melap Details Card -->
+          <article class="wedding-details-card">
+            <div class="event-top">
+              <h3 class="event-name" data-i18n="wedCardTitle">Wedding Ceremony</h3>
+              <span class="event-time-badge" data-i18n="wedCardTimeBadge">12:15 PM</span>
+            </div>
+            <ul class="wedding-details-list">
+              <li><strong data-i18n="wedDetailDateLabel">Date:</strong> <span data-i18n="wedDetailDateVal">Thursday, 11 February 2027</span></li>
+              <li><strong data-i18n="wedDetailTimeLabel">Time:</strong> <span data-i18n="wedDetailTimeVal">12:15 PM</span></li>
+              <li><strong data-i18n="wedDetailCeremonyLabel">Ceremony:</strong> <span data-i18n="wedDetailCeremonyVal">Hast Melap / Wedding Ceremony</span></li>
+              <li><strong data-i18n="metaVenue">Venue:</strong> <span data-i18n="venueName">Kishan Farm &amp; Partyplot</span></li>
+            </ul>
+            <a href="https://www.google.com/maps/place/Kishan+Farm+and+Party+Plot/@22.8720514,72.8778504,8z/data=!4m6!3m5!1s0x395e8175970b78f9:0x9213f8dd1b4bdcbd!8m2!3d23.1145226!4d72.634971!16s%2Fg%2F11f401ttjr?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="event-link" data-i18n="getDirectionsArrow">
+              Get Directions &rarr;
+            </a>
           </article>
         </div>
       </div>
     </section>
 
     <!-- SECTION 5.7: PHOTO ALBUM & LIGHTBOX -->
-    <section id="album" class="band-tinted">
+    <section id="album">
       <div class="container">
         <header class="section-head reveal">
           <p class="eyebrow" data-i18n="albumEyebrow">Cherished Memories</p>
@@ -1883,7 +2228,18 @@ Functions (in chronological order):
 
       <h2 class="footer-names reveal" data-i18n="coupleFullNames">Shweta Lakhmani &amp; Mohit Ramani</h2>
       <p class="footer-date-venue reveal" data-i18n="footerDateVenue">11 February 2027, 12:15 PM IST &bull; Kishan Farm &amp; Partyplot</p>
-      <p class="footer-families reveal" data-i18n="footerFamilies">With love, Hiteshbhai Lakhmani &amp; Shobhnaben Lakhmani &amp; full Lakhmani Family</p>
+
+      <div class="footer-love-card reveal">
+        <p class="footer-love-heading" data-i18n="footerLoveHeading">With Love &amp; Blessings,</p>
+        <ul class="footer-family-list">
+          <li data-i18n="footerFam1">Shri Devjibhai Makanbhai Lakhmani – Prabhaben Devjibhai Lakhmani</li>
+          <li data-i18n="footerFam2">Shri Hiteshbhai Devjibhai Lakhmani – Shobhnaben Hiteshbhai Lakhmani</li>
+          <li data-i18n="footerFam3">Shri Rakeshbhai Devjibhai Lakhmani – Kiranben Rakeshbhai Lakhmani</li>
+          <li data-i18n="footerFam4">Shri Priyeshbhai Hiteshbhai Lakhmani</li>
+          <li data-i18n="footerFam5">Shruti Rakeshbhai Lakhmani</li>
+          <li data-i18n="footerFam6">Shri Kushalbhai Rakeshbhai Lakhmani</li>
+        </ul>
+      </div>
 
       <div class="footer-actions reveal">
         <a
@@ -1981,15 +2337,40 @@ Functions (in chronological order):
           mapOpen: 'Open in Google Maps →',
           eventsEyebrow: 'Sacred Ceremonies',
           eventsTitle: 'Wedding Functions',
+          day1Panchang: 'Vikram Samvat 2083 • Maha Sud – 4 • Wednesday, 10th February 2027',
           metaDate: 'Date:',
           metaDay: 'Day:',
           metaVenue: 'Venue:',
           ev1Num: '1', ev1Name: 'Ganesh Pujan', ev1Time: '7:30 AM', ev1Date: '10 Feb 2027', ev1Day: 'Wednesday',
           ev2Num: '2', ev2Name: 'Mandap Murat', ev2Time: '8:00 AM', ev2Date: '10 Feb 2027', ev2Day: 'Wednesday',
           ev3Num: '3', ev3Name: 'Mameru', ev3Time: '10:00 AM', ev3Date: '10 Feb 2027', ev3Day: 'Wednesday',
+          mameruQuote: '“The most beautiful gift in any relationship is the love of Mameru… The Mokani family will grace this occasion with their heartfelt Mameru.”',
+          mameruName1: 'Shri Naranbhai Pragjibhai Mokani (Nana)',
+          mameruName2: 'Shri Vinodbhai Naranbhai Mokani (Mama)',
+          mameruName3: 'Shri Ketanbhai Naranbhai Mokani (Mama)',
+          mameruName4: 'Shri Ashokbhai Dharmshibhai Golaniya (Masa)',
           ev4Num: '4', ev4Name: 'Haldi Ceremony', ev4Time: '4:00 PM', ev4Date: '10 Feb 2027', ev4Day: 'Wednesday',
+          haldiQuote: '“The glow of Haldi, the love of family, and the joyful blessings of our beloved Fai Ba come together in a beautiful celebration…”',
+          haldiHost: 'Fai Ba Nitaben Ashokbhai Ranpara – Shubham',
           ev5Num: '5', ev5Name: 'Ras Garba', ev5Time: '9:00 PM', ev5Date: '10 Feb 2027', ev5Day: 'Wednesday',
-          ev6Num: '6', ev6Name: 'Wedding Ceremony (Hast Melap)', ev6Time: '12:15 PM', ev6Date: '11 Feb 2027', ev6Day: 'Thursday',
+          wedMantra: 'With the divine blessings of Lord Ganesha,',
+          wedTitle: 'WEDDING CEREMONY',
+          wedBrideParents: 'The beloved daughter of Shobhnaben and Shri Hiteshbhai Devjibhai Lakhmani',
+          wedWith: 'With',
+          wedGroomParents: 'The beloved son of Kailashben and Shri Nitinbhai Hirabhai Ramani',
+          wedSamvat: 'Vikram Samvat 2083',
+          wedTithi: 'Maha Sud – 5',
+          wedDayLine: 'On the auspicious day of Thursday, 11th February 2027',
+          wedProse1: 'Amidst the melodious notes of the Shehnai and in the sacred presence of Agnidev, the couple shall take the seven sacred steps and solemnize their marriage during the auspicious Mangal Choghadiya.',
+          wedProse2: 'We cordially invite you to grace the wedding of our beloved daughter, bless the newlyweds with your love and blessings, and become a cherished part of our joyous celebration.',
+          wedCardTitle: 'Wedding Ceremony',
+          wedCardTimeBadge: '12:15 PM',
+          wedDetailDateLabel: 'Date:',
+          wedDetailDateVal: 'Thursday, 11 February 2027',
+          wedDetailTimeLabel: 'Time:',
+          wedDetailTimeVal: '12:15 PM',
+          wedDetailCeremonyLabel: 'Ceremony:',
+          wedDetailCeremonyVal: 'Hast Melap / Wedding Ceremony',
           albumEyebrow: 'Cherished Memories',
           albumTitle: 'Moments Together',
           openPhoto1: 'Open photo 1 of 5 in lightbox',
@@ -2004,7 +2385,13 @@ Functions (in chronological order):
           photo5Alt: 'Mohit Ramani and Shweta Lakhmani touching foreheads and holding hands outdoors',
           footerCoupleAlt: 'Shweta Lakhmani and Mohit Ramani together',
           footerDateVenue: '11 February 2027, 12:15 PM IST • Kishan Farm & Partyplot',
-          footerFamilies: 'With love, Hiteshbhai Lakhmani & Shobhnaben Lakhmani & full Lakhmani Family',
+          footerLoveHeading: 'With Love & Blessings,',
+          footerFam1: 'Shri Devjibhai Makanbhai Lakhmani – Prabhaben Devjibhai Lakhmani',
+          footerFam2: 'Shri Hiteshbhai Devjibhai Lakhmani – Shobhnaben Hiteshbhai Lakhmani',
+          footerFam3: 'Shri Rakeshbhai Devjibhai Lakhmani – Kiranben Rakeshbhai Lakhmani',
+          footerFam4: 'Shri Priyeshbhai Hiteshbhai Lakhmani',
+          footerFam5: 'Shruti Rakeshbhai Lakhmani',
+          footerFam6: 'Shri Kushalbhai Rakeshbhai Lakhmani',
           footerRsvp: 'RSVP on WhatsApp: +91 98792 17727(Hiteshbhai)',
           waText: 'Hi, I will attend the wedding of Shweta Lakhmani and Mohit Ramani.',
           releaseLantern: 'Release a Wish Lantern',
@@ -2060,15 +2447,40 @@ Functions (in chronological order):
           mapOpen: 'ગૂગલ મેપ્સમાં ખોલો →',
           eventsEyebrow: 'માંગલિક પ્રસંગો',
           eventsTitle: 'શુભ પ્રસંગોની રૂપરેખા',
+          day1Panchang: 'વિક્રમ સંવત ૨૦૮૩ • મહા સુદ – ૪ • બુધવાર, તા. ૧૦ ફેબ્રુઆરી ૨૦૨૭',
           metaDate: 'તારીખ:',
           metaDay: 'વાર:',
           metaVenue: 'સ્થળ:',
           ev1Num: '૧', ev1Name: 'ગણેશ પૂજન', ev1Time: 'સવારે ૭:૩૦ કલાકે', ev1Date: '૧૦ ફેબ્રુઆરી ૨૦૨૭', ev1Day: 'બુધવાર',
-          ev2Num: '૨', ev2Name: 'માંડવ મુહૂર્ત', ev2Time: 'સવારે ૮:૦૦ કલાકે', ev2Date: '૧૦ ફેબ્રુઆરી ૨૦૨૭', ev2Day: 'બુધવાર',
+          ev2Num: '૨', ev2Name: 'મંડપ મુહૂર્ત', ev2Time: 'સવારે ૮:૦૦ કલાકે', ev2Date: '૧૦ ફેબ્રુઆરી ૨૦૨૭', ev2Day: 'બુધવાર',
           ev3Num: '૩', ev3Name: 'મામેરું', ev3Time: 'સવારે ૧૦:૦૦ કલાકે', ev3Date: '૧૦ ફેબ્રુઆરી ૨૦૨૭', ev3Day: 'બુધવાર',
+          mameruQuote: '“સંબંધોમાં સૌથી સુંદર ભેટ એટલે મામેરાનો પ્રેમ... રુડું મામેરું શોભાવશે મોંકાણી પરિવાર.”',
+          mameruName1: 'શ્રી નારણભાઈ પ્રાગજીભાઈ મોંકાણી (નાના)',
+          mameruName2: 'શ્રી વિનોદભાઈ નારણભાઈ મોંકાણી (મામા)',
+          mameruName3: 'શ્રી કેતનભાઈ નારણભાઈ મોંકાણી (મામા)',
+          mameruName4: 'શ્રી અશોકભાઈ ધર્મશીભાઈ ગોલાણીયા (માસા)',
           ev4Num: '૪', ev4Name: 'હલ્દી વિધિ', ev4Time: 'સાંજે ૪:૦૦ કલાકે', ev4Date: '૧૦ ફેબ્રુઆરી ૨૦૨૭', ev4Day: 'બુધવાર',
+          haldiQuote: '“પીઠીનો રંગ, પરિવારનો પ્રેમ અને ફૈબા ની ખુશીઓનો સંગમ...”',
+          haldiHost: 'ફૈબા શ્રીમતી નીતાબેન અશોકભાઈ રાણપરા – શુભમ',
           ev5Num: '૫', ev5Name: 'રાસ ગરબા', ev5Time: 'રાત્રે ૯:૦૦ કલાકે', ev5Date: '૧૦ ફેબ્રુઆરી ૨૦૨૭', ev5Day: 'બુધવાર',
-          ev6Num: '૬', ev6Name: 'શુભ લગ્ન (હસ્ત મેળાપ)', ev6Time: 'બપોરે ૧૨:૧૫ કલાકે', ev6Date: '૧૧ ફેબ્રુઆરી ૨૦૨૭', ev6Day: 'ગુરુવાર',
+          wedMantra: '॥ શ્રી ગણેશાય નમઃ ॥',
+          wedTitle: 'શુભ વિવાહ',
+          wedBrideParents: 'શોભનાબેન અને શ્રી હિતેશભાઈ દેવજીભાઈ લખમાણીની સુપુત્રી',
+          wedWith: 'સાથે',
+          wedGroomParents: 'કૈલાશબેન અને શ્રી નીતિનભાઈ હીરાભાઈ રમાણીના સુપુત્ર',
+          wedSamvat: 'વિક્રમ સંવત ૨૦૮૩',
+          wedTithi: 'મહા સુદ – ૫',
+          wedDayLine: 'ગુરુવાર, તા. ૧૧-૦૨-૨૦૨૭ ના શુભ દિવસે',
+          wedProse1: 'શરણાઈના સૂરો અને અગ્નિદેવની સાક્ષીએ, શુભ મંગલ ચોઘડિયે સપ્તપદીના પવિત્ર ફેરા ફરશે.',
+          wedProse2: 'આપ અમારી દીકરીના લગ્ન પ્રસંગે પધારી નવદંપતીને આશીર્વાદ આપવા અને અમારા અવસરમાં સહભાગી બનવા પધારો, એ જ અમારું ભાવભર્યું આમંત્રણ છે.',
+          wedCardTitle: 'શુભ લગ્ન / હસ્ત મેળાપ',
+          wedCardTimeBadge: 'બપોરે ૧૨:૧૫ વાગ્યે',
+          wedDetailDateLabel: 'તારીખ:',
+          wedDetailDateVal: 'ગુરુવાર, ૧૧ ફેબ્રુઆરી ૨૦૨૭',
+          wedDetailTimeLabel: 'સમય:',
+          wedDetailTimeVal: 'બપોરે ૧૨:૧૫ વાગ્યે',
+          wedDetailCeremonyLabel: 'પ્રસંગ:',
+          wedDetailCeremonyVal: 'હસ્ત મેળાપ / શુભ લગ્ન',
           albumEyebrow: 'મધુર સ્મૃતિઓ',
           albumTitle: 'સાથે વિતાવેલી પળો',
           openPhoto1: 'છબીદર્શકમાં છબી ૧ / ૫ ખોલો',
@@ -2083,7 +2495,13 @@ Functions (in chronological order):
           photo5Alt: 'મોહિત રામાણી અને શ્વેતા લખમાણી બહાર હાથ પકડીને એકબીજાની નજીક ઊભેલા',
           footerCoupleAlt: 'શ્વેતા લખમાણી અને મોહિત રામાણીની સાથે છબી',
           footerDateVenue: '૧૧ ફેબ્રુઆરી ૨૦૨૭, બપોરે ૧૨:૧૫ કલાકે (IST) • કિશન ફાર્મ એન્ડ પાર્ટીપ્લોટ',
-          footerFamilies: 'સ્નેહાધીન, હિતેશભાઈ લખમાણી, શોભનાબેન લખમાણી અને સમસ્ત લખમાણી પરિવાર',
+          footerLoveHeading: 'સ્નેહ અને આશીર્વાદ સાથે,',
+          footerFam1: 'શ્રી દેવજીભાઈ મકનભાઈ લખમાણી – પ્રભાબેન દેવજીભાઈ લખમાણી',
+          footerFam2: 'શ્રી હિતેશભાઈ દેવજીભાઈ લખમાણી – શોભનાબેન હિતેશભાઈ લખમાણી',
+          footerFam3: 'શ્રી રાકેશભાઈ દેવજીભાઈ લખમાણી – કિરણબેન રાકેશભાઈ લખમાણી',
+          footerFam4: 'શ્રી પ્રિયેશભાઈ હિતેશભાઈ લખમાણી',
+          footerFam5: 'શ્રુતિ રાકેશભાઈ લખમાણી',
+          footerFam6: 'શ્રી કુશલભાઈ રાકેશભાઈ લખમાણી',
           footerRsvp: 'વોટ્સએપ દ્વારા RSVP: +91 98792 17727 (હિતેશભાઈ)',
           waText: 'નમસ્તે, હું શ્વેતા લખમાણી અને મોહિત રામાણીના શુભ લગ્નમાં ઉપસ્થિત રહીશ.',
           releaseLantern: 'શુભેચ્છા દીપક પ્રગટાવો',

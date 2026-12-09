@@ -71,7 +71,7 @@
       mameruName4: 'Shri Ashokbhai Dharmshibhai Golaniya (Masa)',
       ev4Num: '4', ev4Name: 'Haldi Ceremony', ev4Time: '4:00 PM', ev4Date: '10 Feb 2027', ev4Day: 'Wednesday',
       haldiQuote: '“The glow of Haldi, the love of family, and the joyful blessings of our beloved Fai Ba come together in a beautiful celebration…”',
-      haldiHost: 'Fai Ba Nitaben Ashokbhai Ranpara – Shubham',
+      haldiHost: 'Fai Ba Nitaben Ashokbhai Ranpara – Shubham Ranpara',
       ev5Num: '5', ev5Name: 'Ras Garba', ev5Time: '9:00 PM', ev5Date: '10 Feb 2027', ev5Day: 'Wednesday',
       wedMantra: 'With the divine blessings of Lord Ganesha,',
       wedTitle: 'WEDDING CEREMONY',
